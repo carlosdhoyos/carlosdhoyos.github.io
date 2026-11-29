@@ -177,6 +177,18 @@ export const courses: Course[] = [
             },
             href: "/cursos/hidrologia/tarea-2-202602.pdf",
           },
+          {
+            kind: "interactive",
+            title: {
+              en: "Assignment 3 · Hydrological modelling",
+              es: "Tarea 3 · Modelación hidrológica",
+            },
+            description: {
+              en: "Semester 202602, teams of one to three, due Sunday 13 December 2026 at 11:59 p.m. on Google Classroom (in Spanish): rainfall–runoff models of increasing complexity (linear reservoir, HBV, Sacramento, semi-distributed HBV), unit hydrographs, calibration and validation, soil physics and auditing work done with AI agents; includes interactive labs, the submission rules and the rubric.",
+              es: "Semestre 202602, equipos de una a tres personas, entrega el domingo 13 de diciembre de 2026 a las 11:59 p. m. en Google Classroom: modelos lluvia–escorrentía de complejidad creciente (reservorio lineal, HBV, Sacramento, HBV semidistribuido), hidrogramas unitarios, calibración y validación, física de suelos y auditoría del trabajo con agentes de IA; incluye laboratorios interactivos, la entrega y la rúbrica.",
+            },
+            href: "/cursos/hidrologia/tarea-3-202602.html",
+          },
         ],
       },
       {
