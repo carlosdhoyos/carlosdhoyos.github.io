@@ -12,6 +12,10 @@ d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'l
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','option','svg'],throwOnError:false});"></script>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 /* Layout: una diapositiva a la vez, encabezado delgado con la sección, pie con navegación; onda corta = ámbar, onda larga = rojo, atmósfera/frío = cian */
@@ -60,6 +64,16 @@ p{margin:0 0 12px;max-width:62ch}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
 .eq{font-family:var(--f-display);font-size:21px;padding:12px 16px;border-left:3px solid var(--cool);background:var(--cool-soft);margin:12px 0;overflow-x:auto;white-space:nowrap}
 .eq.sw{border-color:var(--sw);background:var(--sw-soft)} .eq.lw{border-color:var(--lw);background:var(--lw-soft)}
+/* LaTeX (KaTeX): escriba \( … \) en línea y \[ … \] en bloque en cualquier diapositiva */
+.katex{font-size:1.08em}
+.eq{white-space:normal;line-height:1.9}
+.eq .katex-display{margin:0}
+.eq .katex-display>.katex{text-align:left}
+.ptab .katex{font-size:1em}
+.fdgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.fdeq{font-size:17px;margin:8px 0 0;padding:8px 14px}
+@media (max-width:900px){.fdgrid{grid-template-columns:minmax(0,1fr)}}
+#fdPar .ctl label .katex{font-size:1.05em}
 .eq i{font-style:italic} sub,sup{font-size:.68em}
 ul.pts{margin:0 0 12px;padding-left:18px;max-width:60ch} ul.pts li{margin:4px 0}
 .note{font-size:13.5px;color:var(--muted)}
@@ -529,14 +543,14 @@ ol.ruta{margin:0;padding-left:20px}
     <div class="toc">
       <button data-go="1" class="ca"><div class="n">Ruta</div><div class="t">La pregunta del diseño</div></button>
       <button data-go="2" class="ca"><div class="n">1</div><div class="t">Conceptos: riesgo, series, distribuciones</div></button>
-      <button data-go="9" class="cb"><div class="n">2</div><div class="t">Datos y control de calidad</div></button>
-      <button data-go="12" class="cc"><div class="n">3</div><div class="t">Análisis de frecuencia</div></button>
-      <button data-go="19" class="cd"><div class="n">4</div><div class="t">Curvas IDF</div></button>
-      <button data-go="22" class="ce"><div class="n">5</div><div class="t">Caso 1: alcantarilla</div></button>
-      <button data-go="27" class="cf"><div class="n">6</div><div class="t">Caso 2: tanque de detención</div></button>
-      <button data-go="29" class="ci"><div class="n">7</div><div class="t">¿Y si cambia el clima?</div></button>
-      <button data-go="34" class="cg"><div class="n">8</div><div class="t">Temas avanzados</div></button>
-      <button data-go="37" class="ch"><div class="n">Cierre</div><div class="t">Síntesis y uso en la Tarea 2</div></button>
+      <button data-go="10" class="cb"><div class="n">2</div><div class="t">Datos y control de calidad</div></button>
+      <button data-go="13" class="cc"><div class="n">3</div><div class="t">Análisis de frecuencia</div></button>
+      <button data-go="20" class="cd"><div class="n">4</div><div class="t">Curvas IDF</div></button>
+      <button data-go="23" class="ce"><div class="n">5</div><div class="t">Caso 1: alcantarilla</div></button>
+      <button data-go="28" class="cf"><div class="n">6</div><div class="t">Caso 2: tanque de detención</div></button>
+      <button data-go="30" class="ci"><div class="n">7</div><div class="t">¿Y si cambia el clima?</div></button>
+      <button data-go="35" class="cg"><div class="n">8</div><div class="t">Temas avanzados</div></button>
+      <button data-go="38" class="ch"><div class="n">Cierre</div><div class="t">Síntesis y uso en la Tarea 2</div></button>
     </div>
     <p class="note">Flechas del teclado o los puntos de abajo para navegar. Las cifras salen de la serie real; la microcuenca de los casos de diseño es un ejemplo: en un proyecto real se delimita con un DEM.</p>
   </div>
@@ -602,7 +616,7 @@ ol.ruta{margin:0;padding-left:20px}
     <div><svg id="rkSvg" viewBox="0 0 640 330" role="img" aria-label="Riesgo frente a la vida útil para varios periodos de retorno"></svg></div>
   </div>
   <div class="meth2">
-    <div class="eq">R = 1 − (1 − 1/T)<sup>n</sup> &nbsp;&nbsp; ⇔ &nbsp;&nbsp; T = 1 / [1 − (1 − R)<sup>1/n</sup>]</div>
+    <div class="eq">\[R = 1 - \left(1 - \frac{1}{T}\right)^{n} \quad\Longleftrightarrow\quad T = \frac{1}{1 - (1-R)^{1/n}}\]</div>
     <div class="callout">Verifique: T = n da ≈ 63 % para n grande (63,6 % con n = 50); T = 100 con n = 50 da 39,5 %; 10 % en 10 años exige T ≈ 95 años.</div>
   </div>
   <p class="note">Supone años independientes y clima estacionario (Chow et al., 1988, ec. 12.1.4 y sec. 13.2). Valores de práctica (tabla 13.1.1): alcantarillas de vía con poco tráfico 5–10 años, tráfico intermedio 10–25, tráfico alto 50–100; alcantarillado de ciudades pequeñas 2–25 y grandes 25–50.</p>
@@ -625,7 +639,7 @@ ol.ruta{margin:0;padding-left:20px}
     <div><svg id="trSvg" style="max-height:400px;width:100%" viewBox="0 0 700 300" role="img" aria-label="Árbol de probabilidades de falla año por año"></svg></div>
   </div>
   <div class="meth2">
-    <div class="eq" style="grid-column:1/-1">P(K = k) = C(n, k) · p<sup>k</sup> · (1 − p)<sup>n − k</sup> &nbsp;&nbsp; con p = 1/T &nbsp;&nbsp;·&nbsp;&nbsp; R = P(K ≥ 1) = 1 − (1 − p)<sup>n</sup></div>
+    <div class="eq" style="grid-column:1/-1">\[P(K = k) = \binom{n}{k}\,p^{k}\,(1-p)^{n-k} \quad \text{con } p = \frac{1}{T} \qquad R = P(K \ge 1) = 1 - (1-p)^{n}\]</div>
     <div class="callout"><b>Del árbol a la fórmula.</b> Cada camino con k fallas vale p<sup>k</sup>(1 − p)<sup>n − k</sup> (años independientes) y hay C(n, k) caminos así: el número de fallas K en n años es <b>binomial</b> (Chow et al., 1988, sec. 12.1).</div>
     <div class="callout"><b>El riesgo es lo que queda fuera de una sola hoja.</b> «Al menos una falla» es todo menos la hoja N N … N: R = 1 − (1 − p)<sup>n</sup>. Con T = 10, 19 % en 2 años y 65 % en 10.</div>
     <div class="callout"><b>«Una vez cada T años» es un promedio.</b> E[K] = n·p: en n = T años se espera una falla, pero P(K = 0) ≈ e<sup>−1</sup> = 37 % (de ahí el 63 %). Y puede fallar más de una vez: con T = 100 y n = 50, P(K ≥ 2) ≈ 8,9 %.</div>
@@ -670,11 +684,35 @@ ol.ruta{margin:0;padding-left:20px}
         <div class="ctl"><label for="lgT">T de la serie parcial (años)</label><input id="lgT" type="range" min="-1" max="2" step="0.01" value="0"><output id="lgTo"></output></div>
         <div class="readout"><div><span>T de la serie anual</span><b id="lgTa"></b></div><div><span>Diferencia</span><b id="lgD"></b></div></div>
       </div>
-      <div class="eq" style="margin-top:12px">T<sub>anual</sub> = 1 / [1 − exp(−1/T<sub>parcial</sub>)]</div>
+      <div class="eq" style="margin-top:12px">\[T_{\text{anual}} = \frac{1}{1 - \exp\left(-1/T_{\text{parcial}}\right)}\]</div>
       <p class="note">La serie parcial cuenta eventos, no años: un T<sub>parcial</sub> de 1 año (un evento por año en promedio) equivale a T<sub>anual</sub> = 1,58 años. Para T = 10 difieren un 5 % y la diferencia sigue bajando: por eso las dos series dan casi lo mismo en diseño, pero no para T pequeños.</p>
     </div>
   </div>
   <p class="note sym"><b>Símbolos.</b> X: lámina de un pico; u: umbral; X − u: exceso; σ, ξ: escala y forma de la GPD; λ: picos por año; p: probabilidad anual de superación; T<sub>parcial</sub>: periodo de retorno en la serie de picos; T<sub>anual</sub>: en la serie de máximos anuales.</p>
+</section>
+<section class="slide" data-g="a" data-sec="1 · Conceptos">
+  <p class="kicker k-a">1 · Familias de distribuciones</p>
+  <h2>Seis familias, dos caras: la densidad f(x) y la acumulada F(x)</h2>
+  <p class="lead">La densidad \(f(x)\) muestra dónde se concentran los valores. La acumulada \(F(x) = P(X \le x) = \int_{-\infty}^{x} f(s)\,ds\) es el área bajo \(f\) hasta \(x\), y de ella salen los cuantiles de diseño: \(F(x_T) = 1 - 1/T\).</p>
+  <div class="ixgrid">
+    <div class="panel ixctl">
+      <h3>Familia</h3>
+      <div class="chips" id="fdFam"></div>
+      <div id="fdPar"></div>
+      <div class="chips" id="fdOv"></div>
+      <div class="readout readout-sym" id="fdRd"></div>
+    </div>
+    <div>
+      <div class="fdgrid">
+        <div><svg id="fdPdf" viewBox="0 0 430 300" role="img" aria-label="Función de densidad f(x)"></svg></div>
+        <div><svg id="fdCdf" viewBox="0 0 430 300" role="img" aria-label="Función de distribución acumulada F(x)"></svg></div>
+      </div>
+      <div class="eq fdeq" id="fdEqf"></div>
+      <div class="eq fdeq" id="fdEqF"></div>
+      <p class="note" id="fdNote"></p>
+    </div>
+  </div>
+  <p class="note sym"><b>Símbolos.</b> \(x\): lámina (mm); \(f(x)\): densidad de probabilidad (1/mm); \(F(x)\): probabilidad de no excedencia; \(x_T\): cuantil de \(T\) años. Gumbel: \(u, \alpha\); GEV: \(\mu, \sigma, \xi\); Log-Pearson III: media \(m\), desviación \(s\) y asimetría \(g\) de \(y = \log_{10} x\); lognormal 3p: \(x_0, \mu, \sigma\); GLO: \(\zeta, \alpha, k\); GPD: umbral \(u\), \(\sigma, \xi\). \(\Phi\): acumulada normal estándar; \(\Gamma\): función gamma; \(P(a, w)\): gamma incompleta regularizada. Los ejes son comunes a las seis familias para poder compararlas. En la GPD, \(F\) se refiere a un pico sobre el umbral y no a un año, así que \(F = 0{,}99\) no equivale a \(T = 100\) años sin la conversión de la sección 8.</p>
 </section>
 <section class="slide" data-g="a" data-sec="1 · Conceptos">
   <p class="kicker k-a">1 · Familias de distribuciones</p>
@@ -689,12 +727,12 @@ ol.ruta{margin:0;padding-left:20px}
   </div>
   <div style="overflow-x:auto"><table class="ptab">
     <tr><th>Familia</th><th>F(x)</th><th>Parámetros</th><th>Notas y convención en scipy</th></tr>
-    <tr><td>Gumbel (EV1)</td><td>exp[−exp(−(x − u)/α)]</td><td>u, α</td><td>forma fija: τ₃ = 0,17; <code>gumbel_r(loc=u, scale=α)</code></td></tr>
-    <tr><td>GEV</td><td>exp{−[1 + ξ(x − μ)/σ]<sup>−1/ξ</sup>}</td><td>μ, σ, ξ</td><td>Hosking usa k = −ξ; <code>genextreme(c=−ξ)</code></td></tr>
-    <tr><td>Log-Pearson III</td><td>Pearson III sobre y = log<sub>10</sub> x</td><td>media, desv., asimetría g de y</td><td>estándar de crecientes en EE. UU. (Bulletin 17C, England et al., 2019); <code>pearson3(skew=g, loc=media, scale=desv.)</code></td></tr>
-    <tr><td>Lognormal 3p (GNO)</td><td>normal sobre ln(x − x₀)</td><td>x₀, μ, σ</td><td><code>lognorm(s, loc=x₀, scale=e^μ)</code></td></tr>
-    <tr><td>Logística generalizada (GLO)</td><td>1/{1 + [1 − k(x − ζ)/α]<sup>1/k</sup>}</td><td>ζ, α, k</td><td>cola más pesada que la GEV a igual τ₃; estándar para crecientes en el Reino Unido (FEH)</td></tr>
-    <tr><td>Pareto generalizada (GPD)</td><td>1 − [1 + ξ(x − u)/σ]<sup>−1/ξ</sup></td><td>σ, ξ (u fijo)</td><td>excesos sobre umbral; <code>genpareto(c=+ξ)</code> (¡signo opuesto a genextreme!)</td></tr>
+    <tr><td>Gumbel (EV1)</td><td>\(\exp\left[-e^{-(x-u)/\alpha}\right]\)</td><td>u, α</td><td>forma fija: τ₃ = 0,17; <code>gumbel_r(loc=u, scale=α)</code></td></tr>
+    <tr><td>GEV</td><td>\(\exp\left\{-\left[1 + \xi\,\frac{x-\mu}{\sigma}\right]^{-1/\xi}\right\}\)</td><td>μ, σ, ξ</td><td>Hosking usa k = −ξ; <code>genextreme(c=−ξ)</code></td></tr>
+    <tr><td>Log-Pearson III</td><td>Pearson III sobre \(y = \log_{10} x\)</td><td>media, desv., asimetría g de y</td><td>estándar de crecientes en EE. UU. (Bulletin 17C, England et al., 2019); <code>pearson3(skew=g, loc=media, scale=desv.)</code></td></tr>
+    <tr><td>Lognormal 3p (GNO)</td><td>\(\Phi\left(\frac{\ln(x - x_0) - \mu}{\sigma}\right)\)</td><td>x₀, μ, σ</td><td><code>lognorm(s, loc=x₀, scale=e^μ)</code></td></tr>
+    <tr><td>Logística generalizada (GLO)</td><td>\(\dfrac{1}{1 + \left[1 - k\,(x-\zeta)/\alpha\right]^{1/k}}\)</td><td>ζ, α, k</td><td>cola más pesada que la GEV a igual τ₃; estándar para crecientes en el Reino Unido (FEH)</td></tr>
+    <tr><td>Pareto generalizada (GPD)</td><td>\(1 - \left[1 + \xi\,\frac{x-u}{\sigma}\right]^{-1/\xi}\)</td><td>σ, ξ (u fijo)</td><td>excesos sobre umbral; <code>genpareto(c=+ξ)</code> (¡signo opuesto a genextreme!)</td></tr>
   </table></div>
   <p class="note">Verifique cada librería con un caso conocido antes de interpretar signos: un error de signo en ξ convierte una cola pesada en una acotada.</p>
   <p class="note sym"><b>Símbolos.</b> x: lámina (mm); F(x) = P(X ≤ x): probabilidad de no excedencia; u, α: posición y escala de Gumbel; μ, σ, ξ: posición, escala y forma de la GEV; y = log<sub>10</sub> x y g su asimetría (LP3); x₀: límite inferior (GNO); ζ, α, k: posición, escala y forma de la GLO; variable reducida de Gumbel y = −ln(−ln F); x<sub>T</sub>: cuantil de T años; τ₃: L-asimetría (diapositiva siguiente).</p>
@@ -869,8 +907,8 @@ ol.ruta{margin:0;padding-left:20px}
     <div><svg id="idSvg" viewBox="0 0 640 380" role="img" aria-label="Curvas intensidad-duración-frecuencia"></svg></div>
   </div>
   <div class="meth2">
-    <div class="eq">i(d, T) = K · T<sup>m</sup> / (d + θ)<sup>η</sup> &nbsp;(Sherman, 1931, para d; Bernard, 1932, para T<sup>m</sup>; d en min, i en mm/h)</div>
-    <div class="eq">i(d, T) = a(T) / (d + θ)<sup>η</sup> &nbsp;(Koutsoyiannis et al., 1998); aquí a(T) = K T<sup>m</sup></div>
+    <div class="eq">\(\displaystyle i(d, T) = \frac{K\,T^{m}}{(d + \theta)^{\eta}}\) &nbsp;(Sherman, 1931, para d; Bernard, 1932, para T<sup>m</sup>; d en min, i en mm/h)</div>
+    <div class="eq">\(\displaystyle i(d, T) = \frac{a(T)}{(d + \theta)^{\eta}}\) &nbsp;(Koutsoyiannis et al., 1998); aquí \(a(T) = K\,T^{m}\)</div>
   </div>
   <p class="note">Puntos: cuantiles GEV (L-momentos) de 1 a 24 h; curva: ajuste por mínimos cuadrados en logaritmos (error cuadrático medio en logaritmos 0,037, ≈ 3,7 %; residuo máximo 9,5 % en 2 h y T = 100). Con la forma separable K T<sup>m</sup> las curvas no pueden cruzarse: la coherencia hay que revisarla en los cuantiles de cada duración. El método completo de Koutsoyiannis estima primero b(d) = (d + θ)<sup>η</sup> y luego ajusta a(T) a la muestra conjunta reescalada; aquí se simplificó. Zona sombreada: extrapolación; a 10 min y T = 100, θ = 6,5 da 176 mm/h y θ = 0 da 235 mm/h (+34 %). En el diseño se usa el cuantil GEV de 1 h escalado con esta forma: (60 + θ)<sup>η</sup>/(d + θ)<sup>η</sup>. Validez: 60–1440 min y T de 2 a 100 años.</p>
   <p class="note sym"><b>Símbolos.</b> i: intensidad (mm/h); d: duración (min); T: periodo de retorno (años); K, m, θ (min), η: parámetros ajustados; a(T): factor que depende solo de T; b(d): factor que depende solo de d.</p>
@@ -948,8 +986,8 @@ ol.ruta{margin:0;padding-left:20px}
     </div>
   </div>
   <div class="meth2">
-    <div class="eq">Q<sub>p</sub> = C · i(t<sub>c</sub>, T) · A / 3,6 &nbsp;(m³/s; i en mm/h; A en km²)</div>
-    <div class="eq">D = [n<sub>M</sub> Q / (0,312 S<sub>0</sub><sup>1/2</sup>)]<sup>3/8</sup> &nbsp;(tubo circular lleno; 0,312 = π/4 · 4<sup>−2/3</sup>)</div>
+    <div class="eq">\(\displaystyle Q_p = \frac{C\, i(t_c, T)\, A}{3{,}6}\) &nbsp;(m³/s; i en mm/h; A en km²)</div>
+    <div class="eq">\(\displaystyle D = \left[\frac{n_M\, Q}{0{,}312\, S_0^{1/2}}\right]^{3/8}\) &nbsp;(tubo circular lleno; \(0{,}312 = \tfrac{\pi}{4}\, 4^{-2/3}\))</div>
   </div>
   <p class="note" id="dsNote"><b>C</b> (coeficiente de escorrentía): fracción de la intensidad de lluvia que llega como caudal pico; ≈ 0,1–0,3 en bosque, 0,3–0,5 en pastos, 0,7–0,95 en pavimentos y techos. C ponderado por área: bosque 40 % (0,20) + potrero 40 % (0,35) + vía y techos 20 % (0,85) = 0,39. En Chow et al. (tabla 15.1.1) C crece con T (asfalto: 0,73 con T = 2 y 0,95 con T = 100); un C fijo es una simplificación. Supuestos del método racional: lluvia uniforme en el espacio y el tiempo, duración igual a t<sub>c</sub>, mismo T para la lluvia y el caudal, C independiente de la humedad antecedente. Solo vale para cuencas pequeñas, sobre todo urbanas.</p>
   <p class="note sym"><b>Símbolos.</b> n: vida útil (años); T: periodo de retorno (años); C: coeficiente de escorrentía; i(t<sub>c</sub>, T): intensidad de diseño (mm/h); A: área (km²); Q<sub>p</sub> = Q: caudal pico (m³/s); n<sub>M</sub>: coeficiente de Manning; S<sub>0</sub>: pendiente del tubo; D: diámetro (m); Q<sub>c</sub>: capacidad a tubo lleno del diámetro comercial; Q<sub>c</sub>/Q<sub>p</sub>: factor de seguridad.</p>
@@ -1138,7 +1176,7 @@ ol.ruta{margin:0;padding-left:20px}
     <div>
       <table class="ptab" id="poTab"></table>
       <p class="note" style="margin-top:10px">Lluvias de 1 h sobre el umbral u, con picos separados al menos 24 h; Pareto generalizada por máxima verosimilitud (genpareto, c = +ξ). Cuantil para T de la serie anual: x<sub>T</sub> = u + (σ/ξ){[λ/(−ln(1 − 1/T))]<sup>ξ</sup> − 1}, con λ picos por año. Arriba: vida residual media (exceso medio) de los picos independientes, que debe ser casi lineal por encima de un umbral adecuado; abajo: ξ contra u, que debe estabilizarse. Los umbrales están a mitad de los escalones de 2,54 mm de la serie, porque en 1980–1999 solo hay múltiplos de 0,1 pulgada.</p>
-      <div class="eq">Langbein: T<sub>anual</sub> = 1 / [1 − exp(−1/T<sub>parcial</sub>)]; T<sub>parcial</sub> = 10 da T<sub>anual</sub> = 10,5.</div>
+      <div class="eq">Langbein: \(T_{\text{anual}} = 1 / \left[1 - \exp(-1/T_{\text{parcial}})\right]\); \(T_{\text{parcial}} = 10\) da \(T_{\text{anual}} = 10{,}5\).</div>
     </div>
   </div>
   <p class="note sym"><b>Símbolos.</b> u: umbral (mm); λ: picos por año; ξ, σ: forma y escala de la GPD; σ* = σ − ξu: escala modificada, que no depende de u si la GPD es adecuada; x<sub>T</sub>: cuantil de T años; T<sub>parcial</sub>, T<sub>anual</sub>: periodo de retorno en la serie de picos y en la anual.</p>
@@ -2070,6 +2108,129 @@ safe('sy',()=>{
     <p class="note">Supuestos: GEV por L-momentos con 33 años válidos; IDF extrapolada bajo 60 min con θ = ${fmt(TH,1)} min y η = ${fmt(ETA,3)}; t<sub>c</sub> de ${TCN[S.tcK]}; C = ${fmt(S.C,2)}; clima estacionario. La mayor fuente de incertidumbre se lee en el tornado; el riesgo efectivo, en el Monte Carlo.</p>`;
   };
   upd.push(()=>{if(slides[cur].contains($('#syRd')))draw();}); onShow('syRd',draw);
+});
+
+
+/* ═════════ 1.x · Seis familias: densidad y acumulada ═════════ */
+safe('fd',()=>{
+  /* funciones especiales */
+  const erf=x=>{const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+0.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y;};
+  const Phi=z=>0.5*(1+erf(z/Math.SQRT2));
+  const lgam=z=>{const g=7,c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*z)))-lgam(1-z);z-=1;let a=c[0];const t=z+g+0.5;for(let i=1;i<9;i++)a+=c[i]/(z+i);return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(a);};
+  const gamP=(a,x)=>{ /* gamma incompleta regularizada P(a,x) (Numerical Recipes) */
+    if(x<=0)return 0; const gl=lgam(a);
+    if(x<a+1){let ap=a,sum=1/a,del=sum;for(let n=0;n<20000;n++){ap++;del*=x/ap;sum+=del;if(Math.abs(del)<Math.abs(sum)*1e-12)break;}return Math.min(1,sum*Math.exp(-x+a*Math.log(x)-gl));}
+    let b=x+1-a,c=1e300,d=1/b,h=d;for(let i=1;i<20000;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-12)break;}
+    return Math.max(0,1-Math.exp(-x+a*Math.log(x)-gl)*h);};
+  const LN10=Math.LN10, f1=v=>fmt(v,1), f2=v=>fmt(v,2);
+
+  /* las seis familias: parámetros, f, F, soporte y LaTeX */
+  const FAM={
+    gum:{lab:'Gumbel',col:'--stab',
+      par:[['u','u\\ \\text{(mm)}',10,40,0.5,22,f1],['a','\\alpha\\ \\text{(mm)}',2,12,0.1,6,f1]],
+      pdf:(x,p)=>{const z=(x-p.u)/p.a;return Math.exp(-z-Math.exp(-z))/p.a;},
+      cdf:(x,p)=>Math.exp(-Math.exp(-(x-p.u)/p.a)),
+      sup:p=>'-\\infty < x < \\infty',
+      tf:'f(x) = \\frac{1}{\\alpha}\\exp\\!\\left[-z - e^{-z}\\right],\\quad z = \\frac{x-u}{\\alpha}',
+      tF:'F(x) = \\exp\\!\\left[-e^{-(x-u)/\\alpha}\\right]',
+      note:'Dos parámetros y forma fija (τ₃ = 0,17): en el papel de Gumbel es una recta. Es la GEV con ξ = 0.'},
+    gev:{lab:'GEV',col:'--lw',
+      par:[['m','\\mu\\ \\text{(mm)}',10,40,0.5,22,f1],['s','\\sigma\\ \\text{(mm)}',2,12,0.1,6,f1],['x','\\xi',-0.4,0.4,0.01,0.15,f2]],
+      t:(x,p)=>1+p.x*(x-p.m)/p.s,
+      pdf(x,p){if(Math.abs(p.x)<1e-6)return FAM.gum.pdf(x,{u:p.m,a:p.s});const t=this.t(x,p);if(t<=0)return 0;const w=Math.pow(t,-1/p.x);return Math.pow(t,-1/p.x-1)*Math.exp(-w)/p.s;},
+      cdf(x,p){if(Math.abs(p.x)<1e-6)return FAM.gum.cdf(x,{u:p.m,a:p.s});const t=this.t(x,p);if(t<=0)return p.x>0?0:1;return Math.exp(-Math.pow(t,-1/p.x));},
+      sup:p=>Math.abs(p.x)<1e-6?'-\\infty < x < \\infty':(p.x>0?`x > \\mu - \\sigma/\\xi = ${tx(p.m-p.s/p.x)}`:`x < \\mu + \\sigma/|\\xi| = ${tx(p.m+p.s/-p.x)}`),
+      tf:'f(x) = \\frac{1}{\\sigma}\\,t^{-1/\\xi-1}\\exp\\!\\left(-t^{-1/\\xi}\\right),\\quad t = 1 + \\xi\\,\\frac{x-\\mu}{\\sigma}',
+      tF:'F(x) = \\exp\\!\\left(-t^{-1/\\xi}\\right),\\qquad t > 0',
+      note:'ξ > 0: cola pesada sin límite superior (Fréchet); ξ < 0: acotada arriba (Weibull de extremos); ξ → 0: Gumbel.'},
+    lp3:{lab:'Log-Pearson III',col:'--ok',
+      par:[['m','m\\ \\text{(media de } \\log_{10} x)',1.0,1.7,0.005,1.38,v=>fmt(v,3)],['s','s\\ \\text{(desviación)}',0.05,0.3,0.005,0.12,v=>fmt(v,3)],['g','g\\ \\text{(asimetría)}',-1,1,0.01,0.4,f2]],
+      k(p){const a=4/(p.g*p.g),b=p.s*p.g/2,e=p.m-2*p.s/p.g;return {a,b,e};},
+      pdf(x,p){if(x<=0)return 0;const y=Math.log10(x);
+        if(Math.abs(p.g)<0.02){const z=(y-p.m)/p.s;return Math.exp(-z*z/2)/(p.s*Math.sqrt(2*Math.PI)*x*LN10);}
+        const {a,b,e}=this.k(p),w=(y-e)/b;if(w<=0)return 0;return Math.exp((a-1)*Math.log(w)-w-lgam(a))/(Math.abs(b)*x*LN10);},
+      cdf(x,p){if(x<=0)return p.g<0&&Math.abs(p.g)>=0.02?0:0;const y=Math.log10(x);
+        if(Math.abs(p.g)<0.02)return Phi((y-p.m)/p.s);
+        const {a,b,e}=this.k(p),w=(y-e)/b;if(w<=0)return p.g>0?0:1;const P=gamP(a,w);return p.g>0?P:1-P;},
+      sup(p){if(Math.abs(p.g)<0.02)return 'x > 0\\ (\\text{lognormal})';const {e}=this.k(p);return p.g>0?`x > 10^{\\varepsilon} = ${tx(Math.pow(10,e))}`:`0 < x < 10^{\\varepsilon} = ${tx(Math.pow(10,e))}`;},
+      tf:'f(x) = \\frac{w^{a-1}e^{-w}}{|\\beta|\\,\\Gamma(a)\\,x\\ln 10},\\quad w = \\frac{\\log_{10}x-\\varepsilon}{\\beta},\\ a = \\frac{4}{g^{2}},\\ \\beta = \\frac{s\\,g}{2},\\ \\varepsilon = m - \\frac{2s}{g}',
+      tF:'F(x) = \\begin{cases} P(a,w) & g > 0\\\\ 1 - P(a,w) & g < 0 \\end{cases}',
+      note:'Pearson III (gamma de tres parámetros) aplicada a log₁₀ x. Con g > 0 la cola de x es muy pesada; con g < 0 existe un límite superior. Si g = 0, es lognormal.'},
+    gno:{lab:'Lognormal 3p',col:'--flux',
+      par:[['x0','x_0\\ \\text{(mm)}',0,20,0.5,8,f1],['m','\\mu',1.5,3.5,0.01,2.7,f2],['s','\\sigma',0.1,0.8,0.01,0.4,f2]],
+      pdf:(x,p)=>{if(x<=p.x0)return 0;const z=(Math.log(x-p.x0)-p.m)/p.s;return Math.exp(-z*z/2)/((x-p.x0)*p.s*Math.sqrt(2*Math.PI));},
+      cdf:(x,p)=>x<=p.x0?0:Phi((Math.log(x-p.x0)-p.m)/p.s),
+      sup:p=>`x > x_0 = ${tx(p.x0)}`,
+      tf:'f(x) = \\frac{1}{(x-x_0)\\,\\sigma\\sqrt{2\\pi}}\\exp\\!\\left[-\\frac{\\left(\\ln(x-x_0)-\\mu\\right)^{2}}{2\\sigma^{2}}\\right]',
+      tF:'F(x) = \\Phi\\!\\left(\\frac{\\ln(x-x_0)-\\mu}{\\sigma}\\right)',
+      note:'ln(x − x₀) es normal. x₀ es un límite inferior; σ controla a la vez la dispersión y la asimetría.'},
+    glo:{lab:'Logística gen. (GLO)',col:'--sw',
+      par:[['z','\\zeta\\ \\text{(mm)}',10,40,0.5,24,f1],['a','\\alpha\\ \\text{(mm)}',2,12,0.1,4,f1],['k','k',-0.4,0.4,0.01,-0.15,f2]],
+      y(x,p){if(Math.abs(p.k)<1e-6)return (x-p.z)/p.a;const t=1-p.k*(x-p.z)/p.a;return t>0?-Math.log(t)/p.k:(p.k<0?-Infinity:Infinity);},
+      pdf(x,p){const y=this.y(x,p);if(!isFinite(y))return 0;const e=Math.exp(-y);return Math.exp(-(1-p.k)*y)/(p.a*(1+e)*(1+e));},
+      cdf(x,p){const y=this.y(x,p);return 1/(1+Math.exp(-y));},
+      sup:p=>Math.abs(p.k)<1e-6?'-\\infty < x < \\infty':(p.k<0?`x > \\zeta + \\alpha/k = ${tx(p.z+p.a/p.k)}`:`x < \\zeta + \\alpha/k = ${tx(p.z+p.a/p.k)}`),
+      tf:'f(x) = \\frac{e^{-(1-k)\\,y}}{\\alpha\\left(1+e^{-y}\\right)^{2}},\\quad y = -\\frac{1}{k}\\ln\\!\\left[1 - k\\,\\frac{x-\\zeta}{\\alpha}\\right]',
+      tF:'F(x) = \\frac{1}{1+e^{-y}} = \\frac{1}{1+\\left[1-k\\,(x-\\zeta)/\\alpha\\right]^{1/k}}',
+      note:'Convención de Hosking: k < 0 da cola pesada y k > 0 da cola acotada (k = −ξ). A igual τ₃, su cola es más pesada que la de la GEV.'},
+    gpd:{lab:'Pareto gen. (GPD)',col:'--cool',
+      par:[['u','u\\ \\text{(mm)}',0,30,0.5,10,f1],['s','\\sigma\\ \\text{(mm)}',2,20,0.1,8,f1],['x','\\xi',-0.4,0.4,0.01,0.1,f2]],
+      t:(x,p)=>1+p.x*(x-p.u)/p.s,
+      pdf(x,p){if(x<p.u)return 0;if(Math.abs(p.x)<1e-6)return Math.exp(-(x-p.u)/p.s)/p.s;const t=this.t(x,p);return t<=0?0:Math.pow(t,-1/p.x-1)/p.s;},
+      cdf(x,p){if(x<p.u)return 0;if(Math.abs(p.x)<1e-6)return 1-Math.exp(-(x-p.u)/p.s);const t=this.t(x,p);return t<=0?1:1-Math.pow(t,-1/p.x);},
+      sup:p=>p.x<-1e-6?`u \\le x \\le u + \\sigma/|\\xi| = ${tx(p.u+p.s/-p.x)}`:`x \\ge u = ${tx(p.u)}`,
+      tf:'f(x) = \\frac{1}{\\sigma}\\left[1+\\xi\\,\\frac{x-u}{\\sigma}\\right]^{-1/\\xi-1},\\qquad x \\ge u',
+      tF:'F(x) = 1 - \\left[1+\\xi\\,\\frac{x-u}{\\sigma}\\right]^{-1/\\xi}',
+      note:'Modela los excesos de los picos sobre el umbral u (análisis POT). Con ξ = 0 es exponencial y con ξ < 0, acotada. La densidad es máxima justo en el umbral.'}
+  };
+  function tx(v){return fmt(v,1).replace(',','{,}');}
+  const KEYS=Object.keys(FAM);
+  const P={}; KEYS.forEach(k=>{P[k]={};FAM[k].par.forEach(([id,,,,,v])=>P[k][id]=v);});
+  let sel='gev', ov=true;
+
+  const texIn=(node,src,disp)=>{node.dataset.tex=src;node.dataset.disp=disp?'1':'';if(window.katex){try{katex.render(src,node,{displayMode:!!disp,throwOnError:false});return;}catch(e){}}node.textContent=src;};
+  window.addEventListener('load',()=>$$('[data-tex]').forEach(n=>texIn(n,n.dataset.tex,n.dataset.disp)));
+
+  const quant=(fam,p,F)=>{let lo=-500,hi=2000;for(let i=0;i<200;i++){const md=(lo+hi)/2;if(fam.cdf(md,p)<F)lo=md;else hi=md;}return (lo+hi)/2;};
+
+  function sliders(){
+    const h=$('#fdPar');h.innerHTML='';
+    FAM[sel].par.forEach(([id,lab,mn,mx,st,,fm])=>{
+      const d=document.createElement('div');d.className='ctl';
+      const l=document.createElement('label');const r=document.createElement('input');const o=document.createElement('output');
+      r.type='range';r.min=mn;r.max=mx;r.step=st;r.value=P[sel][id];r.id='fdP_'+id;l.htmlFor=r.id;
+      texIn(l,lab,false);o.textContent=fm(+r.value);
+      r.addEventListener('input',()=>{P[sel][id]=+r.value;o.textContent=fm(+r.value);draw();});
+      d.append(l,r,o);h.appendChild(d);});
+  }
+  chips('#fdFam',KEYS.map(k=>[k,FAM[k].lab]),sel,v=>{sel=v;sliders();draw();});
+  chips('#fdOv',[['ov','Mostrar las otras cinco']],ov?['ov']:[],s=>{ov=s.has('ov');draw();},true);
+
+  const XS=[];for(let i=0;i<=500;i++)XS.push(i*0.2);
+  function draw(){
+    const fam=FAM[sel],p=P[sel];
+    const fy=XS.map(x=>fam.pdf(x,p));
+    const ymax=Math.max(0.04,Math.min(0.3,Math.max(...fy.filter(isFinite))*1.12));
+    const xax={min:0,max:100,ticks:[0,20,40,60,80,100],label:'x (mm)'};
+    const others=ov?KEYS.filter(k=>k!==sel):[];
+    const c1=chart($('#fdPdf'),{x:xax,y:{min:0,max:ymax,label:'densidad f(x)  (1/mm)',fmt:v=>fmt(v,ymax<0.1?3:2)},m:{l:52,t:22}});
+    others.forEach(k=>c1.line(XS,XS.map(x=>FAM[k].pdf(x,P[k])),`stroke:var(${FAM[k].col});stroke-width:1.2;opacity:.35`));
+    c1.band(XS,XS.map(()=>0),fy,`fill:var(${fam.col});opacity:.12;stroke:none`);
+    c1.line(XS,fy,`stroke:var(${fam.col});stroke-width:3`);
+    const c2=chart($('#fdCdf'),{x:xax,y:{min:0,max:1,ticks:[0,0.2,0.4,0.6,0.8,0.9,1],label:'acumulada F(x) = P(X ≤ x)',fmt:v=>fmt(v,1)},m:{l:44,t:22}});
+    others.forEach(k=>c2.line(XS,XS.map(x=>FAM[k].cdf(x,P[k])),`stroke:var(${FAM[k].col});stroke-width:1.2;opacity:.35`));
+    c2.line(XS,XS.map(x=>fam.cdf(x,p)),`stroke:var(${fam.col});stroke-width:3`);
+    const q10=quant(fam,p,0.9),q100=quant(fam,p,0.99);
+    [[0.9,q10],[0.99,q100]].forEach(([F,q])=>{if(q>0&&q<100){c2.line([0,q],[F,F],'stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3');c2.line([q,q],[0,F],'stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3');c2.dot(q,F,4,`fill:var(${fam.col})`);}});
+    /* área bajo f hasta x₁₀ = F(x₁₀) = 0,9 */
+    if(q10>0&&q10<100){const xa=XS.filter(x=>x<=q10);c1.band(xa,xa.map(()=>0),xa.map(x=>fam.pdf(x,p)),`fill:var(${fam.col});opacity:.18;stroke:none`);c1.line([q10,q10],[0,fam.pdf(q10,p)],`stroke:var(${fam.col});stroke-width:1;stroke-dasharray:3 3`);c1.text(q10+1.5,fam.pdf(q10,p)+ymax*0.04,'área = 0,9',{class:'mut','font-size':10.5});}
+    texIn($('#fdEqf'),fam.tf,true); texIn($('#fdEqF'),fam.tF,true);
+    $('#fdNote').innerHTML='';const s=document.createElement('span');texIn(s,'\\text{Soporte: }'+fam.sup(p),false);$('#fdNote').append(s,document.createTextNode(' · '+fam.note));
+    const big=v=>v>=100?'> 100 mm':fmt(v,1)+' mm';
+    $('#fdRd').innerHTML=`<div><span>x con F = 0,90</span><b>${big(q10)}</b></div><div><span>x con F = 0,99</span><b>${big(q100)}</b></div><div><span>cociente</span><b>${fmt(q100/q10,2)}</b></div>`;
+  }
+  sliders(); draw(); onShow('fdPdf',draw);
+  window.__fd={FAM,P,quant};
 });
 
 const m=(location.hash||'').match(/^#s(\d+)$/); go(m?(+m[1]-1):0);
